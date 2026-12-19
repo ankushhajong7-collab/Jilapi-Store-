@@ -1,49 +1,25 @@
 <!DOCTYPE html>
-<html>
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Car Game</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
-body{background:#222;color:#fff;text-align:center}
-h1{padding:10px}
-#score{font-size:20px;margin:5px}
-#road{width:300px;height:500px;background:#333;margin:10px auto;position:relative;overflow:hidden;border:3px solid #fff;border-radius:10px}
-#player{width:50px;height:80px;background:red;position:absolute;bottom:20px;left:125px;border-radius:10px;font-size:35px;display:flex;align-items:center;justify-content:center}
-.enemy{width:50px;height:80px;background:yellow;position:absolute;top:-90px;border-radius:10px;font-size:35px;display:flex;align-items:center;justify-content:center}
-.line{width:6px;height:60px;background:#fff;position:absolute;left:147px;opacity:0.5}
-button{padding:12px 25px;font-size:18px;border:none;border-radius:20px;background:#ff2e9a;color:#fff;margin:5px}
-</style>
-</head>
-<body>
-<h1>🚗 Car Game</h1>
-<div id="score">Score: 0 | Speed: 1</div>
-<div id="road">
-<div class="line" style="top:20px"></div>
-<div class="line" style="top:150px"></div>
-<div class="line" style="top:280px"></div>
-<div class="line" style="top:410px"></div>
-<div id="player">🚗</div>
-</div>
-<button onclick="left()">⬅️ Left</button>
-<button onclick="right()">Right ➡️</button><br>
-<button onclick="startGame()">▶️ START GAME</button>
-<p style="margin:10px">Keyboard me ⬅️ ➡️ bhi chalega</p>
+<html><head><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snake Game</title><style>
+body{background:#111;color:#fff;text-align:center;font-family:Arial}
+canvas{background:#222;border:3px solid #0f0;margin:10px}
+button{padding:12px 20px;font-size:20px;border:none;border-radius:15px;background:#0f0;margin:4px}
+</style></head><body>
+<h2>🐍 Snake Game</h2><div id="s">Score: 0</div>
+<canvas id="c" width="300" height="300"></canvas><br>
+<button onclick="d='left'">⬅️</button>
+<button onclick="d='up'">⬆️</button>
+<button onclick="d='down'">⬇️</button>
+<button onclick="d='right'">➡️</button><br>
+<button onclick="start()">▶️ START</button>
 <script>
-let player=document.getElementById('player');
-let road=document.getElementById('road');
-let scoreEl=document.getElementById('score');
-let px=125, score=0, speed=4, gameOn=false, enemies=[];
-function left(){px=Math.max(5,px-30);player.style.left=px+'px'}
-function right(){px=Math.min(245,px+30);player.style.left=px+'px'}
-document.addEventListener('keydown',e=>{if(e.key=='ArrowLeft')left();if(e.key=='ArrowRight')right()});
-function startGame(){if(gameOn)return;gameOn=true;score=0;enemies.forEach(e=>e.remove());enemies=[];gameLoop()}
-function makeEnemy(){let d=document.createElement('div');d.className='enemy';d.innerText='🚙';let lanes=[5,65,125,185,245];d.style.left=lanes[Math.floor(Math.random()*5)]+'px';d.style.top='-90px';road.appendChild(d);enemies.push(d)}
-let frame=0;
-function gameLoop(){if(!gameOn)return;frame++;if(frame%50==0)makeEnemy();score++;if(frame%500==0)speed+=1;scoreEl.innerText='Score: '+score+' | Speed: '+speed;
-enemies.forEach((e,i)=>{let t=parseInt(e.style.top)+speed;e.style.top=t+'px';let ex=parseInt(e.style.left);if(t>380&&t<480&&Math.abs(ex-px)<45){gameOn=false;alert('Game Over! 😅 Score: '+score);return}if(t>520){e.remove();enemies.splice(i,1)}});
-if(gameOn)requestAnimationFrame(gameLoop)}
-</script>
-</body>
-</html>
+let cv=document.getElementById('c'),ctx=cv.getContext('2d');
+let snake,food,d,sc,on,loop;
+function start(){snake=[{x:150,y:150},{x:130,y:150},{x:110,y:150}];d='right';sc=0;on=true;newFood();clearInterval(loop);loop=setInterval(move,150)}
+function newFood(){food={x:Math.floor(Math.random()*15)*20,y:Math.floor(Math.random()*15)*20}}
+function move(){if(!on)return;let h={x:snake[0].x,y:snake[0].y};if(d=='right')h.x+=20;if(d=='left')h.x-=20;if(d=='up')h.y-=20;if(d=='down')h.y+=20;
+if(h.x<0||h.y<0||h.x>=300||h.y>=300||snake.some(s=>s.x==h.x&&s.y==h.y)){on=false;clearInterval(loop);alert('Game Over! Score: '+sc);return}
+snake.unshift(h);if(h.x==food.x&&h.y==food.y){sc+=10;newFood()}else snake.pop();
+document.getElementById('s').innerText='Score: '+sc;ctx.fillStyle='#222';ctx.fillRect(0,0,300,300);ctx.fillStyle='red';ctx.fillRect(food.x,food.y,20,20);ctx.fillStyle='#0f0';snake.forEach(s=>ctx.fillRect(s.x,s.y,18,18))}
+document.addEventListener('keydown',e=>{if(e.key=='ArrowLeft'&&d!='right')d='left';if(e.key=='ArrowRight'&&d!='left')d='right';if(e.key=='ArrowUp'&&d!='down')d='up';if(e.key=='ArrowDown'&&d!='up')d='down'});
+</script></body></html>
