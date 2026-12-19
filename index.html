@@ -1,24 +1,28 @@
 <!DOCTYPE html>
 <html><head><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jilapi Pakdo</title><style>
-body{background:#fff3d6;text-align:center;font-family:Arial}
-#game{width:300px;height:450px;background:#aee7ff;margin:10px auto;position:relative;overflow:hidden;border:3px solid #ff6b00;border-radius:15px}
-#plate{font-size:55px;position:absolute;bottom:5px;left:120px}
-.j{font-size:40px;position:absolute;top:-50px}
-button{padding:12px 22px;font-size:18px;border:none;border-radius:20px;background:#ff6b00;color:#fff;margin:5px}
+<title>DJ Game</title><style>
+body{background:#111;color:#fff;text-align:center;font-family:Arial}
+h2{color:#ff2e9a}
+.pad{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:320px;margin:15px auto}
+button{padding:28px 10px;font-size:22px;border:none;border-radius:15px;color:#fff;font-weight:bold}
+.b1{background:#ff2e9a}.b2{background:#00c3ff}.b3{background:#ffcc00;color:#000}.b4{background:#00e676;color:#000}
+.b5{background:#9c27b0}.b6{background:#ff5722}
+#now{font-size:18px;margin:10px;color:#ffcc00}
 </style></head><body>
-<h2>🍩 Jilapi Pakdo Game</h2><div id="s">Score: 0 | Miss: 0/5</div>
-<div id="game"><div id="plate">🍽️</div></div>
-<button onclick="m(-40)">⬅️</button>
-<button onclick="start()">▶️ START</button>
-<button onclick="m(40)">➡️</button>
-<p>Jilapi ko plate se pakdo!</p>
+<h2>🎧 DJ ATIGRAM 🎧</h2>
+<div id="now">▶️ Button dabao, beat bajega!</div>
+<div class="pad">
+<button class="b1" onclick="play(150,'🥁')">🥁 DHUM</button>
+<button class="b2" onclick="play(300,'🎹')">🎹 PIANO</button>
+<button class="b3" onclick="play(500,'🔔')">🔔 BELL</button>
+<button class="b4" onclick="play(200,'🎸')">🎸 GUITAR</button>
+<button class="b5" onclick="play(800,'🚨')">🚨 SIREN</button>
+<button class="b6" onclick="play(100,'💥')">💥 BASS</button>
+</div>
+<button onclick="auto()" style="background:#fff;color:#000;padding:14px 30px;font-size:18px;border-radius:25px">🎵 AUTO DJ - Sab Ek Saath!</button>
+<p style="color:#888;margin-top:10px">Headphone lagake bajao 🔥</p>
 <script>
-let x=120,sc=0,miss=0,on=false,js=[];
-function m(d){x=Math.max(0,Math.min(250,x+d));document.getElementById('plate').style.left=x+'px'}
-function start(){if(on)return;on=true;sc=0;miss=0;js.forEach(e=>e.remove());js=[];loop()}
-function loop(){if(!on)return;sc++;if(sc%50==0){let j=document.createElement('div');j.className='j';j.innerText='🍩';j.style.left=Math.floor(Math.random()*260)+'px';document.getElementById('game').appendChild(j);js.push(j)}
-js.forEach((j,i)=>{let t=parseInt(j.style.top||-50)+4;j.style.top=t+'px';let jx=parseInt(j.style.left);if(t>380&&t<430&&Math.abs(jx-x)<40){sc+=10;j.remove();js.splice(i,1)}if(t>450){j.remove();js.splice(i,1);miss++;if(miss>=5){on=false;alert('Game Over! Score: '+sc)}}});
-document.getElementById('s').innerText='Score: '+sc+' | Miss: '+miss+'/5';
-if(on)requestAnimationFrame(loop)}
+let ac=null;
+function play(f,t){if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();let o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.frequency.value=f;o.type='square';g.gain.setValueAtTime(0.3,ac.currentTime);g.gain.exponentialRampToValueAtTime(0.01,ac.currentTime+0.4);o.start();o.stop(ac.currentTime+0.4);document.getElementById('now').innerText='Baj raha hai: '+t;document.body.style.background='#'+Math.floor(Math.random()*16777215).toString(16);setTimeout(()=>document.body.style.background='#111',300)}
+function auto(){let n=[150,300,500,200,800,100,300,150];let i=0;let t=setInterval(()=>{play(n[i],'🎵');i++;if(i>=n.length)clearInterval(t)},250)}
 </script></body></html>
