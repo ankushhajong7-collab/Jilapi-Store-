@@ -3,50 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Atigram</title>
+<title>Car Game</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#fff;padding-bottom:60px}
-.top{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid #eee;position:sticky;top:0;background:#fff;z-index:10}
-.top h1{font-family:cursive;font-size:26px}
-.story{display:flex;gap:14px;padding:12px;overflow-x:auto}
-.s{text-align:center;flex-shrink:0}
-.s img{width:62px;height:62px;border-radius:50%;border:3px solid #ff2e9a;padding:2px;object-fit:cover}
-.s p{font-size:11px;margin-top:4px}
-.post{border-top:1px solid #eee;padding-bottom:12px}
-.ph{display:flex;align-items:center;gap:10px;padding:10px}
-.ph img{width:38px;height:38px;border-radius:50%;object-fit:cover}
-.ph small{color:#888}
-.post>img{width:100%;height:340px;object-fit:cover}
-.actions{display:flex;gap:14px;padding:10px;font-size:24px}
-.actions span{cursor:pointer}
-.likes{padding:0 12px;font-weight:bold;font-size:14px}
-.cap{padding:5px 12px;font-size:14px}
-.cmt{padding:8px 12px;display:flex;gap:8px}
-.cmt input{flex:1;border:none;outline:none;font-size:14px}
-.cmt button{border:none;background:none;color:#0095f6;font-weight:bold}
-.add{margin:12px;border:2px dashed #ff2e9a;border-radius:14px;padding:14px;text-align:center}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #eee;display:flex;justify-content:space-around;padding:12px;font-size:24px}
-</style>
-</head>
-<body>
-<div class="top"><h1>Atigram</h1><div>❤️ 💬</div></div>
-<div class="story">
-<div class="s"><img src="https://i.pravatar.cc/100?img=12"><p>atiullah</p></div>
-<div class="s"><img src="https://i.pravatar.cc/100?img=32"><p>merina</p></div>
-<div class="s"><img src="https://i.pravatar.cc/100?img=5"><p>rahul</p></div>
-<div class="s"><img src="https://i.pravatar.cc/100?img=47"><p>priya</p></div>
-<div class="s"><img src="https://i.pravatar.cc/100?img=68"><p>arman</p></div>
-</div>
-<div class="add"><b>📸 New Post Banao</b><br><input type="file" accept="image/*" onchange="addPost(event)"><br><input type="text" id="capText" placeholder="Caption likho..." style="padding:8px;width:90%;margin-top:8px;border:1px solid #ddd;border-radius:20px"></div>
-<div id="feed">
-<div class="post"><div class="ph"><img src="https://i.pravatar.cc/100?img=12"><div><b>atiullah</b><br><small>Guwahati, Assam</small></div></div><img src="https://picsum.photos/600/600?random=1"><div class="actions"><span onclick="like(this)">🤍</span><span>💬</span><span>✈️</span></div><div class="likes"><span class="lc">148</span> likes</div><div class="cap"><b>atiullah</b> Welcome to Atigram ❤️</div><div class="cmt"><input placeholder="Add a comment..."><button>Post</button></div></div>
-<div class="post"><div class="ph"><img src="https://i.pravatar.cc/100?img=32"><div><b>merina_maam</b><br><small>Class 10 Science</small></div></div><img src="https://picsum.photos/600/600?random=2"><div class="actions"><span onclick="like(this)">🤍</span><span>💬</span><span>✈️</span></div><div class="likes"><span class="lc">210</span> likes</div><div class="cap"><b>merina_maam</b> Padho, seekho, aage badho 📚</div><div class="cmt"><input placeholder="Add a comment..."><button>Post</button></div></div>
-</div>
-<div class="bottom"><span>🏠</span><span>🔍</span><span>➕</span><span>🎬</span><span>👤</span></div>
-<script>
-function like(el){let p=el.closest('.post');let c=p.querySelector('.lc');let n=parseInt(c.innerText);if(el.innerText=='🤍'){el.innerText='❤️';c.innerText=n+1}else{el.innerText='🤍';c.innerText=n-1}}
-function addPost(e){let f=e.target.files[0];let cap=document.getElementById('capText').value||'New post ❤️';let url=URL.createObjectURL(f);let h=`<div class="post"><div class="ph"><img src="https://i.pravatar.cc/100?img=12"><div><b>atiullah</b><br><small>Just now</small></div></div><img src="${url}"><div class="actions"><span onclick="like(this)">🤍</span><span>💬</span><span>✈️</span></div><div class="likes"><span class="lc">0</span> likes</div><div class="cap"><b>atiullah</b> ${cap}</div><div class="cmt"><input placeholder="Add a comment..."><button>Post</button></div></div>`;document.getElementById('feed').insertAdjacentHTML('afterbegin',h);alert('Post ho gaya! ❤️')}
-</script>
-</body>
-</html>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#222;color:#fff;text-align:center}
+h1{padding:10px}
+#score{font-size:20px;margin:5px}
+#road{width:300px;height:500px;background:#333;margin:10px auto;position:relative;overflow:hidden;border:3px solid #fff;border-radius:10px}
+#player{width:50px;height:80px;background:red;position:absolute;bottom:20px;left:125px;border-radius:10px;font-size:35px;display:flex;align-items:center;justify-content:center}
+.enemy{width:50px;height:80px;background:yellow;position:absolute;top:-90px;border-radius:10px;font-size:35px;display:flex;align-items:center;justify-content:center}
+.line{width:6px;height:60px;background:#fff;position:absolute;left:147px;opacity:0.5}
+button{padding:12px 25px;font-size:18px;border:none;border-radius:20px;background:#ff
