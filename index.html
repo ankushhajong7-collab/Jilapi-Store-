@@ -1,28 +1,30 @@
 <!DOCTYPE html>
 <html><head><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DJ Game</title><style>
-body{background:#111;color:#fff;text-align:center;font-family:Arial}
-h2{color:#ff2e9a}
-.pad{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:320px;margin:15px auto}
-button{padding:28px 10px;font-size:22px;border:none;border-radius:15px;color:#fff;font-weight:bold}
-.b1{background:#ff2e9a}.b2{background:#00c3ff}.b3{background:#ffcc00;color:#000}.b4{background:#00e676;color:#000}
-.b5{background:#9c27b0}.b6{background:#ff5722}
-#now{font-size:18px;margin:10px;color:#ffcc00}
+<title>__deep__jyoti__hazz__</title><style>
+body{margin:0;font-family:Arial;background:#fff}
+.top{display:flex;justify-content:space-between;padding:12px 15px;font-weight:bold}
+.mid{display:flex;align-items:center;padding:10px 15px;gap:20px}
+.dp{width:85px;height:85px;border-radius:50%;background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7);padding:3px}
+.dp img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid #fff}
+.stats{display:flex;gap:20px;text-align:center}
+.stats b{display:block;font-size:16px}
+.bio{padding:0 15px;font-size:14px}
+.btns{display:flex;gap:8px;padding:12px 15px}
+.btns button{flex:1;padding:8px;border:none;border-radius:8px;background:#efefef;font-weight:bold}
+.tabs{display:flex;justify-content:space-around;border-top:1px solid #ddd;padding:10px;color:#888}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px}
+.grid div{aspect-ratio:1;background:#eee;display:flex;align-items:center;justify-content:center;font-size:30px}
 </style></head><body>
-<h2>🎧 DJ ATIGRAM 🎧</h2>
-<div id="now">▶️ Button dabao, beat bajega!</div>
-<div class="pad">
-<button class="b1" onclick="play(150,'🥁')">🥁 DHUM</button>
-<button class="b2" onclick="play(300,'🎹')">🎹 PIANO</button>
-<button class="b3" onclick="play(500,'🔔')">🔔 BELL</button>
-<button class="b4" onclick="play(200,'🎸')">🎸 GUITAR</button>
-<button class="b5" onclick="play(800,'🚨')">🚨 SIREN</button>
-<button class="b6" onclick="play(100,'💥')">💥 BASS</button>
+<div class="top">⬅️ __deep__jyoti__hazz__ <span>🔔 ⋮</span></div>
+<div class="mid">
+<div class="dp"><img src="https://i.pravatar.cc/200?img=47"></div>
+<div class="stats"><div><b>0</b>posts</div><div><b>5,792</b>followers</div><div><b>232</b>following</div></div>
 </div>
-<button onclick="auto()" style="background:#fff;color:#000;padding:14px 30px;font-size:18px;border-radius:25px">🎵 AUTO DJ - Sab Ek Saath!</button>
-<p style="color:#888;margin-top:10px">Headphone lagake bajao 🔥</p>
+<div class="bio"><b>Tiku.....</b><br>🌷 s........ forever 🌷<br>👻 Snap: hazz_jyoti</div>
+<div class="btns"><button>Follow</button><button>Message</button><button>⋯</button></div>
+<div class="tabs"><span>▦</span><span>🎬</span><span>👤</span></div>
+<div class="grid"><div>📷</div><div>📷</div><div>📷</div><div>📷</div><div>📷</div><div>📷</div></div>
+<p style="text-align:center;color:#888;font-size:13px">No Posts Yet</p>
 <script>
-let ac=null;
-function play(f,t){if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();let o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.frequency.value=f;o.type='square';g.gain.setValueAtTime(0.3,ac.currentTime);g.gain.exponentialRampToValueAtTime(0.01,ac.currentTime+0.4);o.start();o.stop(ac.currentTime+0.4);document.getElementById('now').innerText='Baj raha hai: '+t;document.body.style.background='#'+Math.floor(Math.random()*16777215).toString(16);setTimeout(()=>document.body.style.background='#111',300)}
-function auto(){let n=[150,300,500,200,800,100,300,150];let i=0;let t=setInterval(()=>{play(n[i],'🎵');i++;if(i>=n.length)clearInterval(t)},250)}
+document.querySelectorAll('.btns button')[0].onclick=function(){this.innerText=this.innerText=='Follow'?'Following ✓':'Follow';this.style.background=this.innerText.includes('Following')?'#0095f6':'#efefef';this.style.color=this.innerText.includes('Following')?'#fff':'#000'}
 </script></body></html>
